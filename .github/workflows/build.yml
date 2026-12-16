@@ -1,4 +1,5 @@
 
+
 name: Build S9 AI Live Tracker APK
 
 on:
@@ -20,6 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -27,6 +29,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Build APK
         run: gradle assembleDebug
